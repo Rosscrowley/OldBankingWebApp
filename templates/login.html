@@ -1,160 +1,74 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-<head>
-    <title>*** SECURE BANKING SYSTEM 1.0 ***</title>
-    <style>
-        body {
-            background-color: #C0C0C0;
-            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAGklEQVQYlWNgYGCQwoKxGP///4+FhYVhGBUCAP5/Bv8DGqwWAAAAAElFTkSuQmCC');
-            font-family: "Comic Sans MS", cursive;
-            margin: 0;
-            padding: 0;
-        }
-        .banner {
-            background: linear-gradient(to right, #0000FF, #00FFFF, #0000FF);
-            color: #FFFF00;
-            padding: 20px;
-            text-align: center;
-            font-size: 28px;
-            font-weight: bold;
-            text-shadow: 2px 2px #FF00FF;
-        }
-        marquee {
-            background-color: #FFFF00;
-            color: #FF0000;
-            font-weight: bold;
-            padding: 10px;
-            border: 3px ridge #808080;
-        }
-        .container {
-            width: 600px;
-            margin: 50px auto;
-            background-color: #FFFFFF;
-            border: 5px outset #808080;
-            padding: 20px;
-        }
-        table {
-            width: 100%;
-            border: 2px solid #000000;
-        }
-        td {
-            padding: 10px;
-        }
-        input[type="text"], input[type="password"] {
-            width: 200px;
-            border: 2px inset #808080;
-            font-family: "Times New Roman", serif;
-        }
-        input[type="submit"] {
-            background-color: #C0C0C0;
-            border: 3px outset #808080;
-            padding: 5px 20px;
-            font-family: "Comic Sans MS", cursive;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        input[type="submit"]:active {
-            border: 3px inset #808080;
-        }
-        .error {
-            color: #FF0000;
-            font-weight: bold;
-            background-color: #FFFF00;
-            padding: 10px;
-            border: 2px solid #FF0000;
-        }
-        .footer {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 10px;
-            color: #808080;
-        }
-        blink {
-            animation: blinker 1s linear infinite;
-        }
-        @keyframes blinker {
-            50% { opacity: 0; }
-        }
-    </style>
-</head>
-<body>
-    <div class="banner">
-        ✨ *** WELCOME TO CYBERBANK 2000 *** ✨
-    </div>
-    
-    <marquee behavior="scroll" direction="left">
-        🌟 SECURE * FAST * RELIABLE 🌟 Best viewed in Netscape Navigator 4.0 or higher! 🌟 Visitor #{{ visitor_count }} 🌟
-    </marquee>
-    
-    <div class="container">
-        <center>
-            <font size="6" color="#0000FF" face="Arial Black">
-                <b><u>LOGIN PAGE</u></b>
-            </font>
-            <br><br>
-            <img src="https://web.archive.org/web/19990128230808im_/http://www.aon-celtic.com/images/new.gif" alt="NEW!" width="40">
-            <font color="#FF0000" size="4"><blink><b>ENHANCED SECURITY!</b></blink></font>
-            <img src="https://web.archive.org/web/19990128230808im_/http://www.aon-celtic.com/images/new.gif" alt="NEW!" width="40">
-            <br><br>
-        </center>
-        
-        {% if error %}
-        <div class="error">
-            ⚠️ ERROR: {{ error }}
+{% extends "base.html" %}
+
+{% block title %}Login - CyberBank 2000{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <i class="bi bi-bank display-1 text-primary"></i>
+                    <h2 class="mt-3">CyberBank 2000</h2>
+                    <p class="text-muted">Secure Online Banking</p>
+                </div>
+                
+                <form method="POST" action="{{ url_for('login') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="text" class="form-control" id="username" name="username" required autofocus>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <small class="text-muted">
+                        <i class="bi bi-shield-check"></i> Secured with encryption
+                    </small>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="text-center">
+                    <a href="{{ url_for('guestbook') }}" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-journal-text"></i> Visit Guestbook
+                    </a>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <small class="text-muted">
+                        <i class="bi bi-eye"></i> Visitor #{{ visitor_count }}
+                    </small>
+                </div>
+            </div>
         </div>
-        <br>
-        {% endif %}
         
-        <form method="POST" action="/login">
-            <table cellpadding="5" cellspacing="0" bgcolor="#E0E0E0">
-                <tr>
-                    <td align="right">
-                        <font color="#000080"><b>Username:</b></font>
-                    </td>
-                    <td>
-                        <input type="text" name="username" size="20">
-                    </td>
-                </tr>
-                <tr>
-                    <td align="right">
-                        <font color="#000080"><b>Password:</b></font>
-                    </td>
-                    <td>
-                        <input type="password" name="password" size="20">
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2" align="center">
-                        <br>
-                        <input type="submit" value=">>> LOGIN <<<">
-                    </td>
-                </tr>
-            </table>
-        </form>
-        
-        <br>
-        <center>
-            <font size="2" color="#008000">
-                🔒 <b>Your security is our priority!</b> 🔒
-                <br>
-                <i>All passwords are stored securely in our database.</i>
-            </font>
-            <br><br>
-            <a href="/guestbok"><font color="#0000FF"><u>Sign our Guestbook!</u></font></a>
-        </center>
+        <div class="card mt-3">
+            <div class="card-body">
+                <h6 class="card-title">Test Accounts</h6>
+                <small class="text-muted">
+                    john/password123 | jane/admin | bob/bob123 | alice/alice2024
+                </small>
+            </div>
+        </div>
     </div>
-    
-    <div class="footer">
-        <hr width="80%" color="#808080">
-        <font face="Times New Roman">
-            © 1999 CyberBank 2000. All rights reserved.<br>
-            <img src="https://web.archive.org/web/19990202174313im_/http://www.geocities.com/SiliconValley/Heights/5188/construction.gif" width="100" alt="Under Construction">
-            <br>
-            <i>This site is under construction! Please check back often!</i>
-            <br><br>
-            <img src="https://web.archive.org/web/19990202231142im_/http://www.geocities.com/Hollywood/Set/5678/netscape.gif" width="88" height="31" alt="Netscape Now!">
-            <img src="https://web.archive.org/web/19990221222020im_/http://www.geocities.com/SiliconValley/Bay/5253/ie_logo.gif" width="88" height="31" alt="IE Compatible">
-        </font>
-    </div>
-</body>
-</html>
+</div>
+{% endblock %}

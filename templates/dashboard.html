@@ -1,205 +1,93 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-<head>
-    <title>Account Dashboard - CyberBank 2000</title>
-    <style>
-        body {
-            background-color: #008080;
-            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAGklEQVQYlWNgYGCQwoKxGP///4+FhYVhGBUCAP5/Bv8DGqwWAAAAAElFTkSuQmCC');
-            font-family: "Arial", sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-        .header {
-            background: linear-gradient(to bottom, #000080, #0000CD);
-            color: #FFFFFF;
-            padding: 15px;
-            text-align: center;
-            border-bottom: 5px solid #FFD700;
-        }
-        .nav {
-            background-color: #C0C0C0;
-            padding: 10px;
-            border: 3px ridge #808080;
-            text-align: center;
-        }
-        .nav a {
-            color: #0000FF;
-            text-decoration: none;
-            font-weight: bold;
-            margin: 0 15px;
-            font-size: 14px;
-        }
-        .nav a:hover {
-            color: #FF0000;
-            text-decoration: underline;
-        }
-        .container {
-            width: 800px;
-            margin: 30px auto;
-            background-color: #FFFFFF;
-            border: 5px double #000000;
-            padding: 20px;
-        }
-        .welcome {
-            background-color: #FFFF99;
-            border: 3px solid #FF6600;
-            padding: 15px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        .account-box {
-            background: linear-gradient(to bottom, #E0E0E0, #FFFFFF);
-            border: 4px outset #808080;
-            padding: 20px;
-            margin: 20px 0;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            border: 2px solid #000000;
-            background-color: #F0F0F0;
-        }
-        th {
-            background-color: #000080;
-            color: #FFFFFF;
-            padding: 10px;
-            border: 1px solid #000000;
-            font-family: "Comic Sans MS", cursive;
-        }
-        td {
-            padding: 8px;
-            border: 1px solid #000000;
-            text-align: center;
-        }
-        tr:nth-child(even) {
-            background-color: #D3D3D3;
-        }
-        .balance {
-            font-size: 36px;
-            color: #008000;
-            font-weight: bold;
-            font-family: "Impact", sans-serif;
-            text-shadow: 2px 2px #C0C0C0;
-        }
-        .button {
-            background-color: #FF6600;
-            color: #FFFFFF;
-            border: 3px outset #CC5200;
-            padding: 10px 20px;
-            font-weight: bold;
-            font-family: "Comic Sans MS", cursive;
-            text-decoration: none;
-            display: inline-block;
-            margin: 10px;
-        }
-        .button:active {
-            border: 3px inset #CC5200;
-        }
-        blink {
-            animation: blinker 1s linear infinite;
-        }
-        @keyframes blinker {
-            50% { opacity: 0; }
-        }
-    </style>
-</head>
-<body>
-    <div class="header">
-        <font size="7" face="Arial Black">💰 CYBERBANK 2000 💰</font>
-        <br>
-        <font size="3"><i>Your Money, Our Computers!</i></font>
-    </div>
-    
-    <div class="nav">
-        <a href="/dashboard">🏠 HOME</a> |
-        <a href="/transfer">💸 TRANSFER MONEY</a> |
-        <a href="/guestbook">📝 GUESTBOOK</a> |
-        <a href="/logout">🚪 LOGOUT</a>
-    </div>
-    
-    <div class="container">
-        <div class="welcome">
-            <font size="5" color="#FF0000" face="Comic Sans MS">
-                <b>WELCOME, {{ username|upper }}!</b>
-            </font>
-            <br>
-            <font size="2">You are logged in to the most secure banking system on the World Wide Web!</font>
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CyberBank 2000{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-person-circle"></i> Account Overview</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Account Holder:</strong> {{ username }}</p>
+                        <p><strong>Account Number:</strong> {{ account_number }}</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <p class="text-muted mb-1">Current Balance</p>
+                        <h2 class="text-success mb-0">${{ "%.2f"|format(balance) }}</h2>
+                    </div>
+                </div>
+                <hr>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a href="{{ url_for('transfer') }}" class="btn btn-primary">
+                        <i class="bi bi-cash-coin"></i> Make a Transfer
+                    </a>
+                    <a href="{{ url_for('api_balance') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-file-earmark-code"></i> View API
+                    </a>
+                </div>
+            </div>
         </div>
         
-        <div class="account-box">
-            <center>
-                <font size="4" color="#000080"><b>ACCOUNT INFORMATION</b></font>
-                <hr color="#000080" width="80%">
-                <br>
-                <table width="80%" cellpadding="5">
-                    <tr bgcolor="#FFFF99">
-                        <td align="right"><b>Account Holder:</b></td>
-                        <td align="left"><font color="#0000FF">{{ username }}</font></td>
-                    </tr>
-                    <tr bgcolor="#CCFFCC">
-                        <td align="right"><b>Account Number:</b></td>
-                        <td align="left"><font color="#0000FF">{{ account_number }}</font></td>
-                    </tr>
-                    <tr bgcolor="#FFCCCC">
-                        <td align="right"><b>Current Balance:</b></td>
-                        <td align="left"><span class="balance">${{ "%.2f"|format(balance) }}</span></td>
-                    </tr>
-                </table>
-                <br>
-                <a href="/transfer" class="button">💵 MAKE A TRANSFER 💵</a>
-            </center>
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Transactions</h5>
+            </div>
+            <div class="card-body">
+                {% if transactions %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th class="text-end">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for txn in transactions %}
+                            <tr>
+                                <td>
+                                    <small>{{ txn.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
+                                </td>
+                                <td>
+                                    {% if txn.sender.username == username %}
+                                        <span class="badge bg-danger">{{ txn.sender.username }}</span>
+                                    {% else %}
+                                        {{ txn.sender.username }}
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if txn.recipient.username == username %}
+                                        <span class="badge bg-success">{{ txn.recipient.username }}</span>
+                                    {% else %}
+                                        {{ txn.recipient.username }}
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    {% if txn.sender.username == username %}
+                                        <span class="text-danger">-${{ "%.2f"|format(txn.amount) }}</span>
+                                    {% else %}
+                                        <span class="text-success">+${{ "%.2f"|format(txn.amount) }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center text-muted py-4">
+                    <i class="bi bi-inbox display-4"></i>
+                    <p class="mt-2">No recent transactions</p>
+                </div>
+                {% endif %}
+            </div>
         </div>
-        
-        <br>
-        <center>
-            <font size="4" color="#800080" face="Arial Black">
-                <blink>★</blink> RECENT TRANSACTIONS <blink>★</blink>
-            </font>
-        </center>
-        <br>
-        
-        {% if transactions %}
-        <table>
-            <tr>
-                <th>DATE</th>
-                <th>FROM</th>
-                <th>TO</th>
-                <th>AMOUNT</th>
-            </tr>
-            {% for txn in transactions %}
-            <tr>
-                <td><font size="2">{{ txn.date }}</font></td>
-                <td><font color="#FF0000"><b>{{ txn.from }}</b></font></td>
-                <td><font color="#008000"><b>{{ txn.to }}</b></font></td>
-                <td><font color="#000080"><b>${{ "%.2f"|format(txn.amount) }}</b></font></td>
-            </tr>
-            {% endfor %}
-        </table>
-        {% else %}
-        <center>
-            <font size="3" color="#808080"><i>No recent transactions found.</i></font>
-        </center>
-        {% endif %}
-        
-        <br><br>
-        <center>
-            <img src="https://web.archive.org/web/19990202231142im_/http://www.geocities.com/SiliconValley/Network/3775/animbtn5.gif" alt="Animated" width="120">
-            <br>
-            <font size="2" color="#FF0000"><b>Your satisfaction is GUARANTEED or your money back!*</b></font>
-            <br>
-            <font size="1" color="#808080"><i>*Terms and conditions apply. Not valid in all states.</i></font>
-        </center>
     </div>
-    
-    <center>
-        <font size="2" face="Times New Roman" color="#FFFFFF">
-            © 1999 CyberBank 2000 | Last updated: Never!
-            <br>
-            <img src="https://web.archive.org/web/19990125085155im_/http://www.geocities.com/TimesSquare/1848/email.gif" width="60" alt="Email">
-            Email us at: <a href="mailto:support@cyberbank2000.com"><font color="#FFFF00">support@cyberbank2000.com</font></a>
-        </font>
-    </center>
-    <br>
-</body>
-</html>
+</div>
+{% endblock %}
