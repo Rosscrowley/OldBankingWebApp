@@ -1,0 +1,218 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+    <title>Guestbook - CyberBank 2000</title>
+    <style>
+        body {
+            background-color: #000000;
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAGklEQVQYlWNgYGCQwoKxGP///4+FhYVhGBUCAP5/Bv8DGqwWAAAAAElFTkSuQmCC');
+            font-family: "Courier New", monospace;
+            margin: 0;
+            padding: 0;
+            color: #00FF00;
+        }
+        .header {
+            background: linear-gradient(to bottom, #FF00FF, #8000FF);
+            color: #FFFF00;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 8px double #FFFF00;
+        }
+        .nav {
+            background-color: #404040;
+            padding: 12px;
+            border: 2px solid #00FF00;
+            text-align: center;
+        }
+        .nav a {
+            color: #00FFFF;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 20px;
+        }
+        .nav a:hover {
+            color: #FF00FF;
+        }
+        .container {
+            width: 750px;
+            margin: 30px auto;
+            background-color: #1A1A1A;
+            border: 5px ridge #00FF00;
+            padding: 25px;
+            color: #00FF00;
+        }
+        .counter {
+            background-color: #FFFF00;
+            color: #FF0000;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            border: 3px solid #FF0000;
+            margin-bottom: 20px;
+        }
+        .form-section {
+            background-color: #2A2A2A;
+            border: 3px outset #808080;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        input[type="text"], textarea {
+            width: 90%;
+            background-color: #000000;
+            color: #00FF00;
+            border: 2px inset #00FF00;
+            padding: 8px;
+            font-family: "Courier New", monospace;
+        }
+        input[type="submit"] {
+            background-color: #FF00FF;
+            color: #FFFF00;
+            border: 4px outset #FF00FF;
+            padding: 10px 25px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: "Comic Sans MS", cursive;
+        }
+        .entry {
+            background-color: #2A2A2A;
+            border: 2px solid #00FFFF;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .entry-header {
+            background-color: #000080;
+            color: #FFFFFF;
+            padding: 5px;
+            font-weight: bold;
+        }
+        .entry-body {
+            padding: 10px;
+            color: #FFFFFF;
+        }
+        marquee {
+            background-color: #FF0000;
+            color: #FFFF00;
+            font-weight: bold;
+            padding: 10px;
+        }
+        hr {
+            border: 2px dashed #00FF00;
+        }
+        blink {
+            animation: blinker 1.5s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <font size="7" face="Impact" color="#FFFF00">
+            ✍️ CYBERBANK 2000 GUESTBOOK ✍️
+        </font>
+        <br>
+        <font size="3" color="#00FFFF"><i>Sign our guestbook and leave your mark on the Information Superhighway!</i></font>
+    </div>
+    
+    <marquee behavior="scroll" direction="left" scrollamount="8">
+        🌟 THANK YOU FOR VISITING! 🌟 PLEASE SIGN OUR GUESTBOOK! 🌟 YOUR OPINION MATTERS! 🌟
+    </marquee>
+    
+    <div class="nav">
+        <a href="/dashboard">🏠 HOME</a> |
+        <a href="/transfer">💸 TRANSFER MONEY</a> |
+        <a href="/guestbook">📝 GUESTBOOK</a> |
+        <a href="/logout">🚪 LOGOUT</a>
+    </div>
+    
+    <div class="container">
+        <div class="counter">
+            <font size="4">
+                🎉 VISITOR COUNT: {{ visitor_count }} 🎉
+            </font>
+        </div>
+        
+        <center>
+            <font size="5" color="#FFFF00">
+                <blink>⭐</blink> <u>SIGN OUR GUESTBOOK!</u> <blink>⭐</blink>
+            </font>
+            <br><br>
+            <img src="https://web.archive.org/web/19990428073324im_/http://geocities.com/Hollywood/2093/pencil.gif" width="50" alt="Sign here!">
+        </center>
+        
+        <div class="form-section">
+            <form method="POST" action="/guestbook">
+                <table width="100%">
+                    <tr>
+                        <td>
+                            <font color="#00FFFF"><b>Your Name:</b></font>
+                            <br>
+                            <input type="text" name="name" placeholder="Enter your name..." required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <br>
+                            <font color="#00FFFF"><b>Your Message:</b></font>
+                            <br>
+                            <textarea name="message" rows="5" placeholder="Leave a message..." required></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center">
+                            <br>
+                            <input type="submit" value=">>> SIGN GUESTBOOK <<<">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        
+        <hr>
+        
+        <center>
+            <font size="4" color="#FF00FF">
+                <b>📜 GUESTBOOK ENTRIES 📜</b>
+            </font>
+        </center>
+        
+        <br>
+        
+        {% if entries %}
+            {% for entry in entries|reverse %}
+            <div class="entry">
+                <div class="entry-header">
+                    Posted by: {{ entry.name }} on {{ entry.date }}
+                </div>
+                <div class="entry-body">
+                    {{ entry.message }}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <center>
+            <font size="3" color="#808080">
+                <i>No entries yet. Be the first to sign our guestbook!</i>
+            </font>
+        </center>
+        {% endif %}
+    </div>
+    
+    <br>
+    <center>
+        <font size="2" color="#00FF00">
+            <img src="https://web.archive.org/web/19990202231142im_/http://www.geocities.com/SiliconValley/Network/3775/animbtn5.gif" width="80" alt="Cool">
+            <br>
+            © 1999 CyberBank 2000 | Powered by CyberTechnology™
+            <br>
+            <img src="https://web.archive.org/web/19990125085155im_/http://www.geocities.com/TimesSquare/1848/email.gif" width="50" alt="Email">
+            <br><br>
+            <font size="1">
+                This page has been viewed {{ visitor_count }} times since January 1, 1999
+            </font>
+        </font>
+    </center>
+    <br><br>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+    <title>Transfer Money - CyberBank 2000</title>
+    <style>
+        body {
+            background-color: #800080;
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAGklEQVQYlWNgYGCQwoKxGP///4+FhYVhGBUCAP5/Bv8DGqwWAAAAAElFTkSuQmCC');
+            font-family: "Verdana", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            background: linear-gradient(to right, #FF0000, #FF6600, #FFFF00);
+            color: #000000;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid #000000;
+            font-weight: bold;
+        }
+        .nav {
+            background-color: #C0C0C0;
+            padding: 10px;
+            border: 3px ridge #808080;
+            text-align: center;
+        }
+        .nav a {
+            color: #0000FF;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+        }
+        .container {
+            width: 700px;
+            margin: 40px auto;
+            background-color: #FFFFCC;
+            border: 6px outset #FFD700;
+            padding: 30px;
+        }
+        .form-box {
+            background-color: #E0E0E0;
+            border: 4px groove #808080;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        input[type="text"], select {
+            width: 250px;
+            border: 2px inset #808080;
+            padding: 5px;
+            font-size: 14px;
+        }
+        input[type="submit"] {
+            background: linear-gradient(to bottom, #00FF00, #008000);
+            color: #000000;
+            border: 4px outset #00FF00;
+            padding: 12px 30px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: "Comic Sans MS", cursive;
+        }
+        input[type="submit"]:active {
+            border: 4px inset #00FF00;
+        }
+        table {
+            width: 100%;
+        }
+        td {
+            padding: 12px;
+        }
+        .error {
+            background-color: #FF0000;
+            color: #FFFFFF;
+            padding: 15px;
+            border: 3px solid #800000;
+            font-weight: bold;
+            text-align: center;
+            font-size: 16px;
+        }
+        .success {
+            background-color: #00FF00;
+            color: #000000;
+            padding: 15px;
+            border: 3px solid #008000;
+            font-weight: bold;
+            text-align: center;
+            font-size: 16px;
+        }
+        marquee {
+            background-color: #FFFF00;
+            color: #FF0000;
+            font-weight: bold;
+            padding: 8px;
+            border: 2px dashed #FF0000;
+        }
+        blink {
+            animation: blinker 1s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <font size="6" face="Impact">💸 MONEY TRANSFER CENTER 💸</font>
+    </div>
+    
+    <marquee behavior="alternate" scrollamount="5">
+        ⚡ INSTANT TRANSFERS! ⚡ NO FEES! ⚡ 100% SECURE! ⚡
+    </marquee>
+    
+    <div class="nav">
+        <a href="/dashboard">🏠 HOME</a> |
+        <a href="/transfer">💸 TRANSFER MONEY</a> |
+        <a href="/guestbook">📝 GUESTBOOK</a> |
+        <a href="/logout">🚪 LOGOUT</a>
+    </div>
+    
+    <div class="container">
+        <center>
+            <font size="5" color="#800000" face="Arial Black">
+                <u>SEND MONEY NOW!</u>
+            </font>
+            <br><br>
+            <img src="https://web.archive.org/web/19990202231142im_/http://www.geocities.com/SiliconValley/Network/3775/animbtn5.gif" width="100" alt="Click here!">
+            <br><br>
+        </center>
+        
+        {% if error %}
+        <div class="error">
+            ❌ {{ error }}
+        </div>
+        <br>
+        {% endif %}
+        
+        {% if success %}
+        <div class="success">
+            ✅ {{ success|safe }}
+        </div>
+        <br>
+        {% endif %}
+        
+        <div class="form-box">
+            <form method="POST" action="/transfer">
+                <table cellpadding="8">
+                    <tr>
+                        <td align="right">
+                            <font size="3" color="#000080"><b>Recipient Username:</b></font>
+                        </td>
+                        <td>
+                            <select name="recipient">
+                                <option value="">-- Select User --</option>
+                                {% for user, data in users.items() %}
+                                <option value="{{ user }}">{{ user }} (Account: {{ data.account_number }})</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right">
+                            <font size="3" color="#000080"><b>Amount ($):</b></font>
+                        </td>
+                        <td>
+                            <input type="text" name="amount" placeholder="0.00">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center">
+                            <br>
+                            <input type="submit" value=">>> TRANSFER MONEY <<<">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        
+        <br>
+        <center>
+            <font size="2" color="#FF0000">
+                <blink><b>⚠️ WARNING: ⚠️</b></blink>
+                <br>
+                Make sure you enter the correct recipient!
+                <br>
+                <i>All transactions are FINAL and cannot be reversed!</i>
+            </font>
+            <br><br>
+            <img src="https://web.archive.org/web/19990125085254im_/http://www.geocities.com/SiliconValley/Park/6374/secure.gif" width="88" height="31" alt="Secure Site">
+            <br>
+            <font size="1" color="#008000">🔐 Protected by 128-bit encryption! 🔐</font>
+        </center>
+    </div>
+    
+    <br>
+    <center>
+        <font size="2" face="Times New Roman" color="#FFFFFF">
+            Logged in as: <b>{{ username }}</b>
+            <br>
+            © 1999 CyberBank 2000 - The Future of Banking is HERE!
+        </font>
+    </center>
+    <br>
+</body>
+</html>
